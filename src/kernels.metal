@@ -4096,7 +4096,7 @@ struct MoEKBlock {
     float d, dmin;
     uchar scales[8], mins[8];
 
-    MoEKBlock(device const uchar* block, bool valid = true) : blk(block) {
+    MoEKBlock(device const uchar* block, bool valid = true) thread : blk(block) {
         if (!valid) return;
         if (BlockBytes == 210u) {
             d = read_f16_aligned(blk + 208u);
